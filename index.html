@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train Ticket Request</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+<header>
+  <h1>Train Ticket Request</h1>
+  <p>Fill in your journey details</p>
+  <div class="track"><span class="train">🚆</span></div>
+</header>
+
+<form id="form">
+  <div class="grid">
+    <div class="f full"><label class="t" for="name">Passenger name</label><input type="text" id="name" required maxlength="50" placeholder="Full name"></div>
+    <div class="f"><label class="t" for="dob">Date of Birth</label><input type="date" id="dob" required></div>
+    <div class="f"><label class="t" for="age">Age</label><input type="number" id="age" readonly placeholder="Auto"></div>
+    <div class="f full"><label class="t" for="aadhaar">Aadhaar number (12 digits)</label><input type="text" id="aadhaar" required inputmode="numeric" pattern="\d{4} \d{4} \d{4}" maxlength="14" placeholder="XXXX XXXX XXXX" title="Enter all 12 digits"></div>
+    <div class="f"><label class="t" for="from">Source station</label><input type="text" id="from" required placeholder="e.g. Patna (PNBE)"></div>
+    <div class="f"><label class="t" for="to">Destination station</label><input type="text" id="to" required placeholder="e.g. New Delhi (NDLS)"></div>
+    <div class="f full"><label class="t" for="train">Train number</label><input type="text" id="train" required inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="5 digits" title="5-digit train number"></div>
+    <div class="f"><label class="t" for="bdate">Date of Booking</label><input type="date" id="bdate" readonly></div>
+    <div class="f"><label class="t" for="jdate">Date of Journey</label><input type="date" id="jdate" required></div>
+  </div>
+
+  <div class="notice">
+    <b>📢 Important Notice</b><br>
+    • Estimated chance of ticket confirmation is <b>85% to 93%</b>. This is not a guarantee.<br>
+    • If the ticket is not booked, the <b>full amount is refunded within 15 minutes</b>.
+  </div>
+
+  <label class="chk"><input type="checkbox" class="agree">I have checked all the details and they are correct.</label>
+  <label class="chk"><input type="checkbox" class="agree">I understand that ticket confirmation is not guaranteed.</label>
+  <label class="chk"><input type="checkbox" class="agree">I accept the refund terms and agree to send my details, including my full Aadhaar number, on WhatsApp.</label>
+
+  <div class="wrap" id="wrap">
+    <button type="submit">Submit on WhatsApp ➜</button>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<footer>This is not an official IRCTC or Indian Railways website. Never share any OTP or password.</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
